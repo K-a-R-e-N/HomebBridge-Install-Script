@@ -285,7 +285,7 @@ EOF
     
     echo "    ┌─────────────────────────────────────────────────────┐"
     echo "    │                                                     │"
-    echo "    │  2. Отказаться и выйти в главное меню               │"
+    echo "    │  Y. Отказаться и выйти в главное меню               │"
     echo "    │                                                     │"
     echo "    └─────────────────────────────────────────────────────┘"
     echo -en "\n"
@@ -296,26 +296,6 @@ EOF
         case $NET_CHOICE in
             1|y|Y|[дД])
                 clear
-                SCRIPT_DIR=$(dirname "$(readlink -f "$0")")
-                
-                if [ -f "$SCRIPT_DIR/mi-setup.sh" ]; then
-                    chmod +x "$SCRIPT_DIR/mi-setup.sh"
-                    bash "$SCRIPT_DIR/mih-setup.sh"
-
-                    echo "  # # Проверка связи после настройки туннеля..."
-                    if curl -m 6 -sI https://repo.homebridge.io | grep -q "Etag\|Server\|Cloudflare\|200\|301\|302\|404"; then
-                        echo -e "       ${green}[ОК] Сеть успешно восстановлена! Продолжаем...${reset}"
-                        return 0
-                    else
-                        echo -e "       ${red}Внимание: Репозиторий всё ещё заблокирован провайдером${reset}"
-                        return 1
-                    fi
-                else
-                    echo -e "       ${red}Ошибка: Соседний файл $SCRIPT_DIR/mi-setup.sh не найден!${reset}"
-                    return 1
-                fi
-                ;;
-            2|n|N|[нН])
                 echo -e "       ${yellow}Действие отменено пользователем. Возврат в главное меню...${reset}"
                 sleep 2
                 return 1
