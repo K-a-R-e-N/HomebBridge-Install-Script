@@ -299,9 +299,9 @@ EOF
                 clear
                 SCRIPT_DIR=$(dirname "$(readlink -f "$0")")
                 
-                if [ -f "$SCRIPT_DIR/mihomo-setup.sh" ]; then
-                    chmod +x "$SCRIPT_DIR/mihomo-setup.sh"
-                    bash "$SCRIPT_DIR/mihomo-setup.sh"
+                if [ -f "$SCRIPT_DIR/mi-setup.sh" ]; then
+                    chmod +x "$SCRIPT_DIR/mi-setup.sh"
+                    bash "$SCRIPT_DIR/mih-setup.sh"
 
                     echo "  # # Проверка связи после настройки туннеля..."
                     if curl -m 6 -sI https://repo.homebridge.io | grep -q "Etag\|Server\|Cloudflare\|200\|301\|302\|404"; then
@@ -312,7 +312,7 @@ EOF
                         return 1
                     fi
                 else
-                    echo -e "       ${red}Ошибка: Соседний файл $SCRIPT_DIR/mihomo-setup.sh не найден!${reset}"
+                    echo -e "       ${red}Ошибка: Соседний файл $SCRIPT_DIR/mi-setup.sh не найден!${reset}"
                     return 1
                 fi
                 ;;
