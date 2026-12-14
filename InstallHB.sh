@@ -691,7 +691,7 @@ function UninstallNodeJS() {
 
     echo -en "\n" ; echo -n "  # # Удаление системы и очистка хвостов Node.js..."
     # Вызов оригинального скрипта деинсталляции через curl
-    sudo curl -sfL https://github.com/K-a-R-e-N/HomebBridge-Install-Script/remove-node.sh | sudo bash > /dev/null 2>&1
+    sudo bash ~/HomebBridge-Install-Script/remove-node.sh > /dev/null 2>&1
     echo -e " ${green}[Готово]${reset}"
 
     echo -en "\n"
