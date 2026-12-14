@@ -327,11 +327,10 @@ function InstallScript() {
     BackUpScript
 
     ##################################
-    echo -en "\n" ; echo -n "  # # Сброс системных блокировок и подготовка окружения..."
-    sudo killall -9 apt apt-get dpkg 2>/dev/null
-    sleep 1
-    sudo rm -f /var/lib/dpkg/lock-frontend /var/lib/apt/lists/lock /var/lib/dpkg/lock
-    sudo dpkg --configure -a >/dev/null 2>&1
+    echo -en "\n" ; echo -n "  # # Ожидание освобождения менеджера пакетов и подготовка..."
+    while sudo fuser /var/lib/dpkg/lock /var/lib/dpkg/lock-frontend /var/lib/apt/lists/lock >/dev/null 2>&1; do
+        sleep 2
+    done
     sudo mkdir -p /etc/apt/keyrings
     echo -e " ${green}[Готово]${reset}"
     ##################################
